@@ -1,0 +1,71 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.openweathermap.org/geo/1.0/zip?appid=aabbccdd&zip=90210,us
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.openweathermap.org
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Mon, 19 Jan 2026 13:24:56 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '123'
+      Connection:
+      - keep-alive
+      X-Cache-Key:
+      - "/geo/1.0/zip?zip=90210,us"
+    body:
+      encoding: UTF-8
+      string: '{"zip":"90210","name":"Beverly Hills","lat":34.0901,"lon":-118.4065,"country":"US"}'
+  recorded_at: Mon, 19 Jan 2026 13:24:56 GMT
+- request:
+    method: get
+    uri: https://api.openweathermap.org/data/2.5/weather?appid=aabbccdd&lat=34.0901&lon=-118.4065&units=imperial
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - api.openweathermap.org
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Mon, 19 Jan 2026 13:24:56 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Content-Length:
+      - '256'
+      Connection:
+      - keep-alive
+      X-Cache-Key:
+      - "/data/2.5/weather?lat=34.0901&lon=-118.4065&units=imperial"
+    body:
+      encoding: UTF-8
+      string: '{"coord":{"lon":-118.4065,"lat":34.0901},"weather":[{"id":800,"main":"Clear","description":"clear sky","icon":"01d"}],"base":"stations","main":{"temp":68.5,"feels_like":67.2,"temp_min":64.4,"temp_max":71.6,"pressure":1015,"humidity":40},"visibility":10000,"wind":{"speed":5.75,"deg":250},"clouds":{"all":1},"dt":1618317040,"sys":{"country":"US","sunrise":1618282134,"sunset":1618333901},"timezone":-28800,"id":0,"name":"Beverly Hills","cod":200}'
+  recorded_at: Mon, 19 Jan 2026 13:24:56 GMT
+recorded_with: VCR 6.4.0
