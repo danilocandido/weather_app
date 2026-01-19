@@ -40,6 +40,8 @@ group :development, :test do
 
   gem 'rspec-rails', '~> 8.0.0'
   gem 'timecop', '~> 0.9.10'
+  gem 'vcr', '~> 6.4'
+  gem 'webmock', '~> 3.26', '>= 3.26.1'
 
   # Audits gems for known security defects (use config/bundler-audit.yml to ignore issues)
   gem "bundler-audit", require: false

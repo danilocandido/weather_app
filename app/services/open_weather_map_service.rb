@@ -14,12 +14,12 @@ class OpenWeatherMapService
 
   def call
     return Rails.cache.read(cache_key) if Rails.cache.exist?(cache_key)
+    return { "error" => "Invalid zip code" } if geo_data.blank? || geo_data["cod"] == "404"
 
-    return { "error" => "Invalid zip code" } if geo_data.blank? || geo_data["cod"] != 200
-
-    weather_data["expires_at"] = 30.minutes.from_now
-    Rails.cache.write(cache_key, weather_data, expires_in: 30.minutes)
-    weather_data
+    weather_data.tap do |data|
+      data["expires_at"] = 30.minutes.from_now
+      Rails.cache.write(cache_key, weather_data, expires_in: 30.minutes)
+    end
   rescue JSON::ParserError
     { "error" => "Could not parse API response" }
   end
