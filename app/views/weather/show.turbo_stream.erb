@@ -1,0 +1,15 @@
+<%= turbo_stream.update "weather_result" do %>
+  <% if @weather_data.nil? %>
+    <h1>Weather for <%= @zip_code.presence || 'your location' %></h1>
+    <p>No weather data available.</p>
+  <% elsif @weather_data["error"] %>
+    <h1>Weather for <%= @zip_code.presence || 'your location' %></h1>
+    <p><%= @weather_data["error"] %></p>
+  <% else %>
+    <h2>Weather for <%= @weather_data["name"] || @zip_code %></h2>
+    <p>Current temperature: <%= @weather_data.dig("main","temp") %>°F</p>
+    <p>High: <%= @weather_data.dig("main","temp_max") %>°F</p>
+    <p>Low: <%= @weather_data.dig("main","temp_min") %>°F</p>
+    <p>Description: <%= @weather_data.dig("weather",0,"description") %></p>
+  <% end %>
+<% end %>

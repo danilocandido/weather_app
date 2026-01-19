@@ -1,0 +1,12 @@
+<h1>Weather</h1>
+
+<%= turbo_frame_tag "weather_form" do %>
+  <%= form_with url: "/weather", method: :get do |form| %>
+    <%= form.label :zip_code, "Enter your zip code" %>
+    <%= text_field_tag :zip_code, params[:zip_code], id: 'zip_code' %>
+    <%= form.submit "Get Weather" %>
+  <% end %>
+<% end %>
+
+<%= turbo_frame_tag "weather_result" do %>
+<% end %>

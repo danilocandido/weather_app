@@ -1,0 +1,20 @@
+<%= turbo_frame_tag "weather_result" do %>
+  <% city = @weather_data && @weather_data["name"] %>
+
+  <% if city && city != "" %>
+    <h2>Weather for <%= city %></h2>
+  <% else %>
+    <h1>Weather for <%= @zip_code || params[:zip_code] || 'your location' %></h1>
+  <% end %>
+
+  <% if @weather_data && @weather_data["error"] %>
+    <p><%= @weather_data["error"] %></p>
+  <% elsif @weather_data && @weather_data["main"] %>
+    <p>Current temperature: <%= @weather_data["main"]["temp"] %> F</p>
+    <p>High: <%= @weather_data["main"]["temp_max"] %> F</p>
+    <p>Low: <%= @weather_data["main"]["temp_min"] %> F</p>
+    <p>Description: <%= @weather_data["weather"].first["description"] %></p>
+  <% elsif @zip_code.present? || params[:zip_code].present? %>
+    <p>Fetching weather data...</p>
+  <% end %>
+<% end %>
