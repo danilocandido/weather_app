@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails_app
+    environment:
+      - RAILS_LOG_TO_STDOUT=true
+      - RAILS_ENV=production
+      - REDIS_URL=redis://redis:6379/0
+      - API_KEY=5f9cd08979cd182d01df184320727617
+    depends_on:
+      - redis
+
+  redis:
+    image: "redis:alpine"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
