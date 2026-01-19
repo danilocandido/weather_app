@@ -4,25 +4,44 @@ require "json"
 class OpenWeatherMapService
   API_KEY = ENV.fetch("API_KEY", "YOUR_API_KEY").freeze
   BASE_URI = "https://api.openweathermap.org/data/2.5/weather".freeze
-  GEO_URI = "http://api.openweathermap.org/geo/1.0/zip".freeze
+  GEO_URI = "https://api.openweathermap.org/geo/1.0/zip".freeze
 
-  def self.weather_by_zip(zip_code)
-    geo_uri = URI("#{GEO_URI}?zip=#{zip_code},us&appid=#{API_KEY}")
-    geo_response = Net::HTTP.get(geo_uri)
-    geo_data = JSON.parse(geo_response)
-    puts "geo_uri #{geo_uri}"
-    puts "geo_response #{geo_response}"
-    puts "geo_data #{geo_data}"
+  attr_reader :zip_code
 
-    return { error: "Invalid zip code" } if geo_data.empty?
+  def initialize(zip_code)
+    @zip_code = zip_code
+  end
 
-    lat = geo_data["lat"]
-    lon = geo_data["lon"]
+  def call
+    return Rails.cache.read(cache_key) if Rails.cache.exist?(cache_key)
 
-    weather_uri = URI("#{BASE_URI}?lat=#{lat}&lon=#{lon}&appid=#{API_KEY}&units=imperial")
-    weather_response = Net::HTTP.get(weather_uri)
-    JSON.parse(weather_response)
+    return { "error" => "Invalid zip code" } if geo_data.blank? || geo_data["cod"] != 200
+
+    weather_data["expires_at"] = 30.minutes.from_now
+    Rails.cache.write(cache_key, weather_data, expires_in: 30.minutes)
+    weather_data
   rescue JSON::ParserError
-    { error: "Could not parse API response" }
+    { "error" => "Could not parse API response" }
+  end
+
+  private
+
+  def cache_key
+    "weather:zip:#{zip_code}"
+  end
+
+  def geo_data
+    geo_uri = URI("#{GEO_URI}?zip=#{zip_code},us&appid=#{API_KEY}")
+    @geo_data ||= http_request(geo_uri)
+  end
+
+  def weather_data
+    weather_uri = URI("#{BASE_URI}?lat=#{geo_data["lat"]}&lon=#{geo_data["lon"]}&appid=#{API_KEY}&units=imperial")
+    @weather_data ||= http_request(weather_uri)
+  end
+
+  def http_request(uri)
+    response = Net::HTTP.get(uri)
+    JSON.parse(response)
   end
 end

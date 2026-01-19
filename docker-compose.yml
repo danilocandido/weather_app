@@ -10,7 +10,7 @@ services:
       - RAILS_LOG_TO_STDOUT=true
       - RAILS_ENV=production
       - REDIS_URL=redis://redis:6379/0
-      - API_KEY=5f9cd08979cd182d01df184320727617
+      - API_KEY=7b26c92417fd3678d52eac12dc870222
     depends_on:
       - redis
 

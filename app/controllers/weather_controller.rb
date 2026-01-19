@@ -1,14 +1,10 @@
 class WeatherController < ApplicationController
-  def index
-  end
+  def index; end
 
   def show
-    # support either ?zip_code=90210 or form scopes like weather[zip_code]
-    @zip_code = params[:zip_code] || params.dig(:weather, :zip_code) || params.dig(:weather, "zip_code")
+    @weather_data = OpenWeatherMapService.new(params[:zip_code]).call
 
-    Rails.logger.debug "WeatherController#show params=#{params.to_unsafe_h.inspect} extracted_zip=#{@zip_code.inspect}"
-
-    @weather_data = @zip_code.present? ? OpenWeatherMapService.weather_by_zip(@zip_code) : nil
+    fresh_when last_modified: @weather_data["expires_at"], public: true
 
     respond_to do |format|
       format.html

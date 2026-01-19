@@ -14,7 +14,5 @@
     <p>High: <%= @weather_data["main"]["temp_max"] %> F</p>
     <p>Low: <%= @weather_data["main"]["temp_min"] %> F</p>
     <p>Description: <%= @weather_data["weather"].first["description"] %></p>
-  <% elsif @zip_code.present? || params[:zip_code].present? %>
-    <p>Fetching weather data...</p>
   <% end %>
 <% end %>

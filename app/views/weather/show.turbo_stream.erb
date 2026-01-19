@@ -7,6 +7,9 @@
     <p><%= @weather_data["error"] %></p>
   <% else %>
     <h2>Weather for <%= @weather_data["name"] || @zip_code %></h2>
+    <% if @weather_data["from_cache"] %>
+      <p><em>Note: results served from cache</em></p>
+    <% end %>
     <p>Current temperature: <%= @weather_data.dig("main","temp") %>°F</p>
     <p>High: <%= @weather_data.dig("main","temp_max") %>°F</p>
     <p>Low: <%= @weather_data.dig("main","temp_min") %>°F</p>
