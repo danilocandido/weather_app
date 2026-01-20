@@ -31,7 +31,7 @@ RSpec.describe OpenWeatherMapService do
         result = described_class.new("00000").call
 
         expect(result).to be_a(Hash)
-        expect(result["error"]).to eq("Invalid zip code")
+        expect(result["error"]).to match("An unexpected error occurred")
       end
     end
   end

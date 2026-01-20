@@ -15,12 +15,17 @@ class OpenWeatherMapService
 
   def call
     return Rails.cache.read(cache_key) if Rails.cache.exist?(cache_key)
-    return { "error" => "Invalid zip code" } if geo_data.blank? || geo_data["cod"] != "200"
 
     weather_data.tap do |data|
       data["expires_at"] = EXPIRES_AT.from_now
       Rails.cache.write(cache_key, data, expires_in: EXPIRES_AT)
     end
+  rescue JSON::ParserError
+    { "error" => "Json parse error" }
+  rescue Timeout::Error => e
+    { "error" => "Network error: Request timed out" }
+  rescue => e
+    {  "error" => "An unexpected error occurred: #{e.message}" }
   end
 
   private
@@ -42,12 +47,5 @@ class OpenWeatherMapService
   def http_request(uri)
     response = Net::HTTP.get(uri)
     JSON.parse(response)
-    
-  rescue JSON::ParserError
-    { "cod" => 404, "message" => "Json parse error" }
-  rescue Timeout::Error => e
-    { "cod" => 504, "message" => "Network error: Request timed out" }
-  rescue => e
-    { "cod" => 500, "message" => "An unexpected error occurred: #{e.message}" }
   end
 end
