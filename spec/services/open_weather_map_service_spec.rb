@@ -14,24 +14,45 @@ RSpec.describe OpenWeatherMapService do
     stub_const("OpenWeatherMapService::API_KEY", API_KEY)
   end
 
-  describe "call" do
-    context "with a valid ZIP code" do
-      it "returns weather data", :vcr do
-        result = described_class.new("90210").call
+  describe "#call" do
+    context "with a valid ZIP code", :vcr do
+      subject { described_class.new("90210").call }
 
-        expect(result).to be_a(Hash)
-        expect(result).not_to have_key("error")
-        expect(result).to have_key("main")
-        expect(result["main"]).to have_key("temp")
+      let(:expected_weather_keys) do
+        {
+          "main" => hash_including("temp"),
+          "weather" => an_instance_of(Array),
+          "wind" => an_instance_of(Hash)
+        }
       end
+
+      it { is_expected.to include(expected_weather_keys) }
     end
 
     context "with an invalid ZIP code" do
-      it "returns an error hash", :vcr do
-        result = described_class.new("00000").call
+      subject { described_class.new("00000").call }
 
-        expect(result).to be_a(Hash)
-        expect(result["error"]).to match("An unexpected error occurred")
+      it { is_expected.to be_a(Hash) }
+      it { expect(subject["error"]).to match("An unexpected error occurred") }
+    end
+
+    describe 'when the server responds with an invalid response' do
+      subject { described_class.new("90210").call }
+
+      context "when a network error occurs" do
+        before do
+          allow(Net::HTTP).to receive(:get).and_raise(Net::ReadTimeout)
+        end
+
+        it { is_expected.to eq({ "error" => "Network error: Request timed out" }) }
+      end
+
+      context "when JSON parsing fails" do
+        before do
+          allow(Net::HTTP).to receive(:get).and_return("invalid json")
+        end
+
+        it { is_expected.to eq({ "error" => "Json parse error" }) }
       end
     end
   end
