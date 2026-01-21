@@ -55,5 +55,22 @@ RSpec.describe OpenWeatherMapService do
         it { is_expected.to eq({ "error" => "Json parse error" }) }
       end
     end
+
+    context 'with caching', :vcr do
+      let(:memory_store) { ActiveSupport::Cache.lookup_store(:memory_store) }
+      let(:zip_code) { '90210' }
+      let(:cache_key) { "weather:zip:#{zip_code}" }
+
+      before do
+        allow(Rails).to receive(:cache).and_return(memory_store)
+        Rails.cache.clear
+      end
+
+      it 'populates the cache after a successful API call' do
+        expect {
+          described_class.new(zip_code).call
+        }.to change { Rails.cache.exist?(cache_key) }.from(false).to(true)
+      end
+    end
   end
 end
