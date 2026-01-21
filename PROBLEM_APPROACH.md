@@ -2,7 +2,7 @@
 
 ## Overview of the Approach
 
-This project was developed with a focus on three fundamental pillars: robust functionality, code quality, and optimized user experience. Architectural decisions were made considering not only immediate requirements but also scalability and performance in production scenarios.
+This project was developed with a focus on right http response, code quality, good test coverage and handling errors. Architectural decisions were made considering not only immediate requirements but also scalability and performance in production scenarios.
 
 ## Main Technological Decisions
 
@@ -22,7 +22,7 @@ I created a minimalist structure with a single controller (`WeatherController`) 
 
 ### Why OpenWeatherMap?
 
-OpenWeatherMap offers clear documentation, generous rate limits for prototyping, and most importantly, reliable weather forecast data. It strikes a good balance between robustness and ease of integration.
+OpenWeatherMap offers clear documentation, generous rate limits for prototyping, and most importantly, reliable weather forecast data. 
 
 ### The Need for Two Requests
 
@@ -76,9 +76,11 @@ I created integration tests with RSpec that follow real user flows. I used Timec
 
 ### Service Object Tests
 
-To test the `OpenWeatherMapService` without hammering the OpenWeatherMap API on every test run, I used VCR in conjunction with WebMock. VCR records the actual HTTP requests the first time (cassettes) and then reproduces them in subsequent tests. This is superior to manually written mocks because it captures the actual API response, including structure, fields, and edge-case behaviors.
+I preffer to use isolate assetions, instead of having a big assertion with expectations inside, it's better have a context with independent assertions.
 
-This approach comes from a reference I consult frequently: the book "Everyday Rails Testing with RSpec." It's my go-to for setting up robust test suites. Specifically, I learned from it when to use mocks (simulating conditions) versus stubs (avoiding external services) and when to use actual recorded fixtures. VCR + WebMock is the answer for testing external APIs without sacrificing speed.
+To test the `OpenWeatherMapService` on the OpenWeatherMap API, I used VCR and WebMock gem. VCR records the actual HTTP requests the first time (cassettes) and then reproduces them in subsequent tests. This is superior to manually written mocks because it captures the actual API response, including structure, fields, and edge-case behaviors.
+
+This approach comes from a reference I consult frequently: the book "Everyday Rails Testing with RSpec." It's my go-to for setting up robust test suites. Specifically, I learned from it when to use mocks (simulating conditions) versus stubs (avoiding external services). VCR + WebMock is the answer for testing external APIs without sacrificing speed.
 
 ## Code Quality
 
@@ -98,15 +100,6 @@ If I had more time, I would explore:
 
 **Load Testing:** It would be valuable to simulate thousands of simultaneous requests to validate that Redis can handle it and that there are no bottlenecks.
 
-**Internationalization:** Support for multiple languages with lazy loading.
+**Internationalization:** Support for multiple languages with lazy lookup.
 
-**Test Coverage:** Increase test coverage to include more edge cases and scenarios.
-
-**Monitoring and Observability:** Add instrumentation to track cache hit/miss rates, API latency, and application performance metrics.
-
-**Granular Error Handling:** Differentiate between network timeouts, invalid ZIP codes, rate limit exceeded, offering contextually relevant messages to the user.
-
-## Conclusion
-
-This solution demonstrates that quality doesn't mean complexity. Rather, it means making deliberate, documented, and justifiable choices. Every line of code has a purpose. Every library was considered. Every pattern chosen has a reason d'être.
-
+**Test Coverage:** Increase test coverage
