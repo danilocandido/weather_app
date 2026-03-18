@@ -18,7 +18,7 @@ group :development, :test do
   gem 'rspec-rails', '~> 8.0.0'
   gem 'timecop', '~> 0.9.10'
   gem 'vcr', '~> 6.4'
-  gem 'webmock', '~> 3.26', '>= 3.26.1'
+  gem 'webmock', '~> 3.26'
   gem "bundler-audit", require: false
   gem "rubocop-rails-omakase", require: false
 end
