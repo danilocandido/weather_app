@@ -16,7 +16,7 @@ gem "redis-rails"
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem 'rspec-rails', '~> 8.0.0'
-  gem 'timecop', '~> 0.9.10'
+  gem 'timecop', '~> 0.9.11'
   gem 'vcr', '~> 6.4'
   gem 'webmock', '~> 3.26', '>= 3.26.1'
   gem "bundler-audit", require: false
